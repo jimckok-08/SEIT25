@@ -1,5 +1,6 @@
 package io.cucumber.core;
 
+import io.cucumber.core.utils.ScenarioContext;
 import io.cucumber.java.After;
 import io.cucumber.java.AfterStep;
 import io.cucumber.java.Before;
@@ -14,8 +15,8 @@ import org.openqa.selenium.logging.LoggingPreferences;
 
 public class Hooks extends Context {
 
-  public Hooks(Manager manager) {
-    super(manager);
+  public Hooks(DriverManager driverManager) {
+    super(driverManager);
   }
 
   @Before()
@@ -25,8 +26,17 @@ public class Hooks extends Context {
     logPrefs.enable(LogType.BROWSER, Level.ALL);
     options.addArguments("start-maximized");
     options.setCapability(ChromeOptions.LOGGING_PREFS, logPrefs);
-    manager.setDriver(new ChromeDriver(options));
+    driverManager.setDriver(new ChromeDriver(options));
     System.out.println("Made driver");
+  }
+
+  /*
+    jkok 12.12.2026
+    Added a new @Before function to set the Scenario name to be used in cucumber report enhancement.
+   */
+  @Before()
+  public void beforeScenario(Scenario scenario) {
+    ScenarioContext.setScenario(scenario);
   }
 
   @BeforeStep
@@ -43,6 +53,8 @@ public class Hooks extends Context {
 
   @After
   public void after() {
+    ScenarioContext.clearScenario(); // jkok 12.12.2026 - Added to clear the scenario after running.
+
     getDriver().quit();
     System.out.println("Quit driver");
   }

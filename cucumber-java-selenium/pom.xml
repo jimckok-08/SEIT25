@@ -91,6 +91,7 @@
         <dependency>
             <groupId>org.seleniumhq.selenium</groupId>
             <artifactId>selenium-chrome-driver</artifactId>
+            <version>${selenium.version}</version>
         </dependency>
 
         <dependency>
@@ -103,6 +104,12 @@
             <groupId>io.appium</groupId>
             <artifactId>java-client</artifactId>
             <version>${io.appium.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-support</artifactId>
+            <version>4.38.0</version>
+            <scope>test</scope>
         </dependency>
     </dependencies>
 

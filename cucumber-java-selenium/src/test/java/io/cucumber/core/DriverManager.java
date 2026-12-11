@@ -3,22 +3,22 @@ package io.cucumber.core;
 import java.util.HashMap;
 import org.openqa.selenium.chrome.ChromeDriver;
 
-public class Manager {
+public class DriverManager {
 
   //Used as a stash for any data that needs shared across steps
   final HashMap<String, Object> stash;
 
-  private ChromeDriver driver;
+  private static ChromeDriver driver;
 
-  public Manager() {
+  public DriverManager() {
     this.stash = new HashMap<>();
   }
 
-  public ChromeDriver getDriver() {
+  public static ChromeDriver getDriver() {
     return driver;
   }
 
   public void setDriver(ChromeDriver driver) {
-    this.driver = driver;
+    DriverManager.driver = driver;
   }
 }
