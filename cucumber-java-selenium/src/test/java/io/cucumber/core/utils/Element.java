@@ -40,12 +40,12 @@ public class Element {
 			WebDriverWait wait = new WebDriverWait(DriverManager.getDriver(), Duration.ofSeconds(3));
 			element = wait.until(ExpectedConditions.visibilityOfElementLocated(by));
 
-			try {
+			if (element != null) {
 				element.click();
-			} catch (NullPointerException e1){
-				logText("Unable to find element to be clicked [" + name + "] " + e1.getMessage());
 			}
 			logText("[" + name + "] Clicked element.");
+		} catch (NullPointerException e1){
+			logText("Unable to find element to be clicked [" + name + "] " + e1.getMessage());
 		} catch (Exception e) {
 			logText("Unable to click element [" + name + "] " + e.getMessage());
 		}
@@ -56,7 +56,9 @@ public class Element {
 			WebDriverWait wait = new WebDriverWait(DriverManager.getDriver(), Duration.ofSeconds(3));
 			element = wait.until(ExpectedConditions.visibilityOfElementLocated(by));
 
-			return element.getText();
+			if (element != null) {
+				return element.getText();
+			}
 		} catch (NoSuchElementException e) {
 			logText("Unable to locate element [" + name + "] " + e.getMessage());
 			return null;
@@ -64,6 +66,8 @@ public class Element {
 			logText("[" + name + "] Failed to get element's text:" + e.getMessage());
 			return null;
 		}
+
+		return null;
 	}
 
 	public void isDisplayed() {
@@ -71,9 +75,12 @@ public class Element {
 			WebDriverWait wait = new WebDriverWait(DriverManager.getDriver(), Duration.ofSeconds(3));
 			element = wait.until(ExpectedConditions.visibilityOfElementLocated(by));
 
-			if (element.isDisplayed()) {
+			if (element != null && element.isDisplayed()) {
 				logText("[" + name + "] Displayed element.");
 			}
+		} catch (NoSuchElementException e) {
+			logText("Unable to locate element [" + name + "] " + e.getMessage());
+
 		} catch (Exception e) {
 			logText("[" + name + "] Failed to find element: " + e.getMessage());
 		}
@@ -84,10 +91,18 @@ public class Element {
 			WebDriverWait wait = new WebDriverWait(DriverManager.getDriver(), Duration.ofSeconds(3));
 			element = wait.until(ExpectedConditions.visibilityOfElementLocated(by));
 
-			return element.isDisplayed();
+			if (element != null) {
+				return element.isDisplayed();
+			}
+		} catch (NoSuchElementException e) {
+			logText("Unable to locate element [" + name + "] " + e.getMessage());
+			return false;
+
 		} catch (Exception e) {
 			return false;
 		}
+
+		return false;
 	}
 
 
@@ -95,23 +110,31 @@ public class Element {
 		WebDriverWait wait = new WebDriverWait(DriverManager.getDriver(), Duration.ofSeconds(3));
 		element = wait.until(ExpectedConditions.visibilityOfElementLocated(by));
 
-		if (element.isDisplayed()) {
-			getJSExecutor().executeScript("arguments[0].style.border='4px solid " + color + "'", element);
-			getJSExecutor().executeScript("arguments[0].scrollIntoView(true);", element);
-			logText("[" + name + "] Highlighted element.");
+		try{
+			if (element != null && element.isDisplayed()) {
+				getJSExecutor().executeScript("arguments[0].style.border='4px solid " + color + "'", element);
+				getJSExecutor().executeScript("arguments[0].scrollIntoView(true);", element);
+				logText("[" + name + "] Highlighted element.");
 
-			wait(1);
+				wait(1);
+			}
+		} catch (NoSuchElementException e) {
+			logText("Unable to locate element [" + name + "] " + e.getMessage());
 		}
 	}
 
-	public void removehighlightedElement() {
-		WebDriverWait wait = new WebDriverWait(DriverManager.getDriver(), Duration.ofSeconds(3));
-		element = wait.until(ExpectedConditions.visibilityOfElementLocated(by));
+	public void removeHighlightedElement() {
+		try {
+			WebDriverWait wait = new WebDriverWait(DriverManager.getDriver(), Duration.ofSeconds(3));
+			element = wait.until(ExpectedConditions.visibilityOfElementLocated(by));
 
-		if (element.isDisplayed()) {
-			getJSExecutor().executeScript("arguments[0].style.border='none'", element);
-			logText("[" + name + "] Removed highlight from element.");
-			wait(1);
+			if (element != null && element.isDisplayed()) {
+				getJSExecutor().executeScript("arguments[0].style.border='none'", element);
+				logText("[" + name + "] Removed highlight from element.");
+				wait(1);
+			}
+		} catch (NoSuchElementException e) {
+			logText("Unable to locate element [" + name + "] " + e.getMessage());
 		}
 	}
 }

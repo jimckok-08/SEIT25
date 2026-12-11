@@ -4,7 +4,6 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.ArrayList;
 import java.util.List;
 
 public class FileUtils {
@@ -25,7 +24,7 @@ public class FileUtils {
 		// Read all lines into a List of Strings
 		List<String> lines =  Files.readAllLines(path);
 
-		ReportHelper.logText("Reading the file: " + path.toAbsolutePath().toString() + "...");
+		ReportHelper.logText("Reading the file: " + path.toAbsolutePath() + "...");
 
 		// Loop through the list in the file and print them in the console
 		for (String line : lines) {
