@@ -14,8 +14,15 @@ import org.openqa.selenium.WebDriver;
 public class ReportHelper {
 
 	public static void logText(String message){
-//		System.out.println(message);
-		ScenarioContext.getScenario().log(message);
+		ScenarioContext.log(message);
+	}
+
+	public static void logPass(String message){
+		ScenarioContext.logPass(message);
+	}
+
+	public static void logFail(String message){
+		ScenarioContext.logFail(message);
 	}
 
 	public static void takeScreenShot(WebDriver driver, String screenshotName){

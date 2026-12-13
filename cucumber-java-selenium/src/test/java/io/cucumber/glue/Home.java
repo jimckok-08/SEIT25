@@ -2,7 +2,6 @@ package io.cucumber.glue;
 
 import io.cucumber.core.utils.FileUtils;
 import io.cucumber.core.utils.ReportHelper;
-import io.cucumber.java.en.Given;
 import io.cucumber.core.Context;
 import io.cucumber.core.DriverManager;
 import io.cucumber.java.en.Then;
@@ -22,11 +21,6 @@ public class Home extends Context {
   Page page = new Page(DriverManager.getDriver());
   io.cucumber.pages.Home homeElements = new io.cucumber.pages.Home(DriverManager.getDriver());
 
-  @Given("^an example Home Page step$")
-  public void exampleHomePageStep() {
-    System.out.println("printing shared stash :" + getTestStash().toString());
-  }
-
   @When("^the example Home Page is loaded$")
   public void exampleHomePageLoadedStep() {
     page.waitForPageLoad();
@@ -38,15 +32,15 @@ public class Home extends Context {
     List<String> expectedExamplesFromFile = FileUtils.readFile(fileName);
     List<String> missedLines = new ArrayList<>();
 
-    String pageText = "";
+    String pageText;
 
     for (String expectedExample : expectedExamplesFromFile) {
 
-      if (homeElements.exampleTitleLink(expectedExample).isDisplayedBool()) {
-        pageText = homeElements.exampleTitleLink(expectedExample).getText();
+      if (homeElements.exampleTitleLinkName(expectedExample).isDisplayedBool()) {
+        pageText = homeElements.exampleTitleLinkName(expectedExample).getText();
 
-        homeElements.exampleTitleLink(expectedExample).highlightElement("green");
-        ReportHelper.logText("[PASSED] Expected Example found: " + pageText);
+        homeElements.exampleTitleLinkName(expectedExample).highlightElement("green");
+        ReportHelper.logPass("Expected Example found: " + pageText);
 
       } else {
         missedLines.add(expectedExample);
@@ -54,7 +48,7 @@ public class Home extends Context {
     }
 
     if (!missedLines.isEmpty()) {
-      ReportHelper.logText("[FAILED] The following lines are not found in the website: " + missedLines.toString());
+      ReportHelper.logFail("The following lines are not found in the website: " + missedLines);
     }
 
     ReportHelper.takeScreenShot(getDriver(),"Screenshot of Highlighted Elements");

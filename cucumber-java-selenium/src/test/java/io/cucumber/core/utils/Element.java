@@ -17,7 +17,6 @@ public class Element {
 	private WebDriver getDriver() {
 		return DriverManager.getDriver();
 	}
-
 	private JavascriptExecutor getJSExecutor() {
 		return (JavascriptExecutor) getDriver();
 	}
@@ -43,6 +42,7 @@ public class Element {
 			if (element != null) {
 				element.click();
 			}
+			wait(3);
 			logText("[" + name + "] Clicked element.");
 		} catch (NullPointerException e1){
 			logText("Unable to find element to be clicked [" + name + "] " + e1.getMessage());
@@ -70,22 +70,6 @@ public class Element {
 		return null;
 	}
 
-	public void isDisplayed() {
-		try {
-			WebDriverWait wait = new WebDriverWait(DriverManager.getDriver(), Duration.ofSeconds(3));
-			element = wait.until(ExpectedConditions.visibilityOfElementLocated(by));
-
-			if (element != null && element.isDisplayed()) {
-				logText("[" + name + "] Displayed element.");
-			}
-		} catch (NoSuchElementException e) {
-			logText("Unable to locate element [" + name + "] " + e.getMessage());
-
-		} catch (Exception e) {
-			logText("[" + name + "] Failed to find element: " + e.getMessage());
-		}
-	}
-
 	public boolean isDisplayedBool() {
 		try {
 			WebDriverWait wait = new WebDriverWait(DriverManager.getDriver(), Duration.ofSeconds(3));
@@ -104,7 +88,6 @@ public class Element {
 
 		return false;
 	}
-
 
 	public void highlightElement(String color) {
 		WebDriverWait wait = new WebDriverWait(DriverManager.getDriver(), Duration.ofSeconds(3));
@@ -137,4 +120,5 @@ public class Element {
 			logText("Unable to locate element [" + name + "] " + e.getMessage());
 		}
 	}
+
 }

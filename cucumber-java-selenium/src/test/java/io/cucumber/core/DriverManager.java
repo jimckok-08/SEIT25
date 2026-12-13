@@ -1,7 +1,11 @@
 package io.cucumber.core;
 
 import java.util.HashMap;
+import java.util.Locale;
+
+import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 
 public class DriverManager {
 

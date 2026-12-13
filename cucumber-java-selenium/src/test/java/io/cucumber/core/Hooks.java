@@ -8,6 +8,7 @@ import io.cucumber.java.BeforeStep;
 import io.cucumber.java.Scenario;
 import java.util.logging.Level;
 import org.openqa.selenium.OutputType;
+import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.logging.LogType;
@@ -21,9 +22,17 @@ public class Hooks extends Context {
 
   @Before()
   public void before() {
+    String browser = System.getProperty("browser", "chrome").toLowerCase();
+
     ChromeOptions options = new ChromeOptions();
     LoggingPreferences logPrefs = new LoggingPreferences();
     logPrefs.enable(LogType.BROWSER, Level.ALL);
+
+    if (browser.equals("headless chrome") || browser.equals("chrome-headless") || browser.equals("headless")) {
+      options.addArguments("--headless=new");
+      options.addArguments("--window-size=1920,1080");
+    }
+
     options.addArguments("start-maximized");
     options.setCapability(ChromeOptions.LOGGING_PREFS, logPrefs);
     driverManager.setDriver(new ChromeDriver(options));
@@ -48,6 +57,7 @@ public class Hooks extends Context {
   public void afterStep(Scenario scenario) {
     byte[] screenshot = getDriver().getScreenshotAs(OutputType.BYTES);
     scenario.attach(screenshot, "image/png", "A Nice Screenshot.");
+    ScenarioContext.verifyAll();
     System.out.println("End of step................................");
   }
 

@@ -1,17 +1,20 @@
 package io.cucumber.pages;
 
-import io.appium.java_client.support.FindBy;
 import io.cucumber.core.utils.Element;
 import io.cucumber.core.utils.ReportHelper;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.FindBy;
 
 public class Home extends Page {
 
   public Home(ChromeDriver driver) {
     super(driver);
-    System.out.println("Homepage title is : " + getTitle().getText());
+  }
+
+  public void logPageTitle() {
+    ReportHelper.logText("Homepage title is : " + getTitle().getText());
   }
 
   @FindBy(css = "h1")
@@ -21,12 +24,11 @@ public class Home extends Page {
     return title;
   }
 
-  public void refresh() {
-    driver.navigate().refresh();
-    ReportHelper.logText("Refreshed page");
+  public Element exampleTitleLinkName(String exampleTitle) {
+    return new Element("Example Title '" + exampleTitle + "'", By.xpath("//li[contains(@title,'" + exampleTitle + "')]"));
   }
 
   public Element exampleTitleLink(String exampleTitle) {
-    return new Element("Example Title '" + exampleTitle + "'", By.xpath("//li[contains(@title,'" + exampleTitle + "')]"));
+    return new Element("Example Title '" + exampleTitle + "' link", By.xpath("//li[contains(@title,'" + exampleTitle + "')]/a"));
   }
 }
